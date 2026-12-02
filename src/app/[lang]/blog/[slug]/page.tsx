@@ -257,6 +257,31 @@ export default async function BlogPostPage({ params }: PageProps) {
           </div>
         </div>
         )}
+
+        {/* Collapse empty ad slots (2026-12-02): the network sometimes serves no
+            creative, and a reserved-but-empty slot then shows as a blank gap.
+            If a slot has no rendered ad content 5s (re-checked 12s) after load,
+            hide the whole slot incl. its label. Filled slots are untouched. */}
+        {ADS_ENABLED && (
+        <script dangerouslySetInnerHTML={{ __html: `
+          window.addEventListener('load', function () {
+            function collapseEmpty() {
+              document.querySelectorAll('.bauval-ad').forEach(function (slot) {
+                var frame = slot.querySelector('.bauval-frame');
+                if (!frame) return;
+                var hasAd = Array.prototype.some.call(frame.querySelectorAll('*'), function (el) {
+                  if (el.tagName === 'SCRIPT') return false;
+                  if (el.id === 'container-25853722eb81fc70b78f2da078ce50d4') return false;
+                  return true;
+                });
+                if (!hasAd) slot.style.display = 'none';
+              });
+            }
+            setTimeout(collapseEmpty, 5000);
+            setTimeout(collapseEmpty, 12000);
+          });
+        ` }} />
+        )}
       </main>
 
       <Footer lang={lang} />
