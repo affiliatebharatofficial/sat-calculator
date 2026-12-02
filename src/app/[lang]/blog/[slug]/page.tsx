@@ -10,8 +10,8 @@ import { getPostBySlug, getPublishedPosts } from '@/lib/blog';
 import { getSeoAlternates } from '@/lib/seo';
 import { renderMarkdown } from '@/lib/markdown';
 
-// Ads PAUSED 2026-11-26 (user request). Set ADS_ENABLED = true to re-enable.
-const ADS_ENABLED = false;
+// Ads RE-ENABLED 2026-12-02 (user request, proper slots). Set ADS_ENABLED = false to pause.
+const ADS_ENABLED = true;
 
 interface PageProps {
   params: Promise<{
@@ -155,16 +155,21 @@ export default async function BlogPostPage({ params }: PageProps) {
         </nav>
 
         {/* Ad units (same owner Adsterra/bauval code as calculator pages, 2026-11-04;
-            plain in-place <script> tags — next/script hoists banner scripts into <head>) */}
+            plain in-place <script> tags — next/script hoists banner scripts into <head>.
+            Proper slots 2026-12-02: reserved min-height (no layout shift),
+            "Publicidad" label, 728px iframe centred so mobile crops symmetric) */}
         <style>{`
-          .bauval-ad{display:flex;justify-content:center;width:100%;overflow:hidden;margin:12px 0}
-          .bauval-ad .bauval-frame{width:728px;max-width:100%;flex:0 1 auto}
-          .bauval-ad .bauval-frame iframe{max-width:100%}
+          .bauval-ad{display:flex;flex-direction:column;align-items:center;width:100%;overflow:hidden;margin:12px 0}
+          .bauval-ad .bauval-label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#94a3b8;margin-bottom:4px}
+          .bauval-ad .bauval-frame{width:728px;max-width:100%;flex:0 1 auto;display:flex;justify-content:center;min-height:90px}
+          .bauval-ad--container .bauval-frame{min-height:250px}
+          .bauval-ad .bauval-frame iframe{border:0}
         `}</style>
 
-        {/* Ad unit: 728x90 banner directly above the article (PAUSED via ADS_ENABLED) */}
+        {/* Ad slot: 728x90 banner directly above the article */}
         {ADS_ENABLED && (
-        <div className="bauval-ad">
+        <div className="bauval-ad bauval-ad--banner">
+          <span className="bauval-label">Publicidad</span>
           <div className="bauval-frame">
             <script dangerouslySetInnerHTML={{ __html: `atOptions = { 'key' : 'f2312332bfa6cb87b88aa0ef2945c9bf', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };` }} />
             <script src="https://bauval.org/22/f2312332bfa6cb87b88aa0ef2945c9bf" />
@@ -242,9 +247,10 @@ export default async function BlogPostPage({ params }: PageProps) {
           </div>
         </article>
 
-        {/* Ad unit: container ad directly below the article (PAUSED via ADS_ENABLED) */}
+        {/* Ad slot: container ad directly below the article */}
         {ADS_ENABLED && (
-        <div className="bauval-ad">
+        <div className="bauval-ad bauval-ad--container">
+          <span className="bauval-label">Publicidad</span>
           <div className="bauval-frame">
             <script async data-cfasync="false" src="https://bauval.org/21/25853722eb81fc70b78f2da078ce50d4" />
             <div id="container-25853722eb81fc70b78f2da078ce50d4"></div>
