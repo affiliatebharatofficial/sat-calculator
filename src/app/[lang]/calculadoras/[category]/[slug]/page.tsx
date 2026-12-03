@@ -10,7 +10,7 @@ import ThemeToggle from '../../../../../components/ThemeToggle';
 import Link from 'next/link';
 
 // Ads RE-ENABLED 2026-12-02 (user request, proper slots). Set ADS_ENABLED = false to pause.
-const ADS_ENABLED = false;
+const ADS_ENABLED = true;
 
 interface PageProps {
   params: Promise<{
