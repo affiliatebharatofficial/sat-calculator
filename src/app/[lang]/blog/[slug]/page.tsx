@@ -10,9 +10,6 @@ import { getPostBySlug, getPublishedPosts } from '@/lib/blog';
 import { getSeoAlternates } from '@/lib/seo';
 import { renderMarkdown } from '@/lib/markdown';
 
-// Ads RE-ENABLED 2026-12-02 (user request, proper slots). Set ADS_ENABLED = false to pause.
-const ADS_ENABLED = false;
-
 interface PageProps {
   params: Promise<{
     lang: string;
@@ -154,29 +151,6 @@ export default async function BlogPostPage({ params }: PageProps) {
           </span>
         </nav>
 
-        {/* Ad units (same owner Adsterra/bauval code as calculator pages, 2026-11-04;
-            plain in-place <script> tags — next/script hoists banner scripts into <head>.
-            Proper slots 2026-12-02: reserved min-height (no layout shift),
-            "Publicidad" label, 728px iframe centred so mobile crops symmetric) */}
-        <style>{`
-          .bauval-ad{display:flex;flex-direction:column;align-items:center;width:100%;overflow:hidden;margin:12px 0}
-          .bauval-ad .bauval-label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#94a3b8;margin-bottom:4px}
-          .bauval-ad .bauval-frame{width:728px;max-width:100%;flex:0 1 auto;display:flex;justify-content:center;min-height:90px}
-          .bauval-ad--container .bauval-frame{min-height:250px}
-          .bauval-ad .bauval-frame iframe{border:0}
-        `}</style>
-
-        {/* Ad slot: 728x90 banner directly above the article */}
-        {ADS_ENABLED && (
-        <div className="bauval-ad bauval-ad--banner">
-          <span className="bauval-label">Publicidad</span>
-          <div className="bauval-frame">
-            <script dangerouslySetInnerHTML={{ __html: `atOptions = { 'key' : 'f2312332bfa6cb87b88aa0ef2945c9bf', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };` }} />
-            <script src="https://bauval.org/22/f2312332bfa6cb87b88aa0ef2945c9bf" />
-          </div>
-        </div>
-        )}
-
         {/* Article Container */}
         <article className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-12 shadow-sm">
           {/* Header Info */}
@@ -247,41 +221,6 @@ export default async function BlogPostPage({ params }: PageProps) {
           </div>
         </article>
 
-        {/* Ad slot: container ad directly below the article */}
-        {ADS_ENABLED && (
-        <div className="bauval-ad bauval-ad--container">
-          <span className="bauval-label">Publicidad</span>
-          <div className="bauval-frame">
-            <script async data-cfasync="false" src="https://bauval.org/21/25853722eb81fc70b78f2da078ce50d4" />
-            <div id="container-25853722eb81fc70b78f2da078ce50d4"></div>
-          </div>
-        </div>
-        )}
-
-        {/* Collapse empty ad slots (2026-12-02): the network sometimes serves no
-            creative, and a reserved-but-empty slot then shows as a blank gap.
-            If a slot has no rendered ad content 5s (re-checked 12s) after load,
-            hide the whole slot incl. its label. Filled slots are untouched. */}
-        {ADS_ENABLED && (
-        <script dangerouslySetInnerHTML={{ __html: `
-          window.addEventListener('load', function () {
-            function collapseEmpty() {
-              document.querySelectorAll('.bauval-ad').forEach(function (slot) {
-                var frame = slot.querySelector('.bauval-frame');
-                if (!frame) return;
-                var hasAd = Array.prototype.some.call(frame.querySelectorAll('*'), function (el) {
-                  if (el.tagName === 'SCRIPT') return false;
-                  if (el.id === 'container-25853722eb81fc70b78f2da078ce50d4') return false;
-                  return true;
-                });
-                if (!hasAd) slot.style.display = 'none';
-              });
-            }
-            setTimeout(collapseEmpty, 5000);
-            setTimeout(collapseEmpty, 12000);
-          });
-        ` }} />
-        )}
       </main>
 
       <Footer lang={lang} />

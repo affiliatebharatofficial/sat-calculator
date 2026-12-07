@@ -104,13 +104,8 @@ export default async function RootLayout({
         <meta name="revisit-after" content="7 days" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <SEOHreflang />
-        {/* Mediavine Journey script REMOVED 2026-11-25 (perf): ads already blocked
-            both ways (ads.txt + blocklist div), the 78 KB scriptwrapper download
-            served nothing. Re-add the script tag to restore Journey. */}
       </head>
       <body className="min-h-full flex flex-col overflow-x-hidden text-slate-900 dark:text-slate-100">
-        {/* Mediavine Journey: block ALL ads sitewide (owner directive 2026-10-15) */}
-        <div id="ad-management-config-settings" data-blocklist-all="1"></div>
         {/* Google Analytics (gtag.js) - Loaded lazily to avoid blocking LCP and main thread */}
         <Script
           async
