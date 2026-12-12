@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import AdSlot from '@/components/AdSlot';
 import EditorialInfoCard from '@/components/EditorialInfoCard';
 import TopicalClusterResources from '@/components/TopicalClusterResources';
 import { getPostBySlug, getPublishedPosts } from '@/lib/blog';
@@ -151,6 +152,9 @@ export default async function BlogPostPage({ params }: PageProps) {
           </span>
         </nav>
 
+        {/* Ad slot 1: 728x90 leaderboard above the article */}
+        <AdSlot size="728x90" name="Ad slot 1" position="Blog header" className="my-6" />
+
         {/* Article Container */}
         <article className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-12 shadow-sm">
           {/* Header Info */}
@@ -220,6 +224,9 @@ export default async function BlogPostPage({ params }: PageProps) {
             </p>
           </div>
         </article>
+
+        {/* Ad slot 2: 300x600 half page below the article */}
+        <AdSlot size="300x600" name="Ad slot 2" position="Below article" className="my-6" />
 
       </main>
 

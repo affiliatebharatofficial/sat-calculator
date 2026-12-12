@@ -76,6 +76,7 @@ export async function generateMetadata({ params }: PageProps) {
 
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import AdSlot from '@/components/AdSlot';
 
 export default async function CalculatorPage({ params }: PageProps) {
   const resolvedParams = await params;
@@ -146,8 +147,14 @@ export default async function CalculatorPage({ params }: PageProps) {
           </span>
         </nav>
 
+        {/* Ad slot 1: 728x90 leaderboard above the tool */}
+        <AdSlot size="728x90" name="Ad slot 1" position="Calculator header" className="my-6" />
+
         {/* Main Engine Component */}
         <CalculatorEngine slug={resolvedParams.slug} lang={lang} />
+
+        {/* Ad slot 2: 300x250 medium rectangle below the tool */}
+        <AdSlot size="300x250" name="Ad slot 2" position="Below calculator" className="my-6" />
 
         {/* Server-Rendered Educational Content, Methodology, FAQs & Related Tools */}
         <CalculatorEducationalContent
@@ -155,6 +162,9 @@ export default async function CalculatorPage({ params }: PageProps) {
           lang={lang}
           relatedCalculators={relatedCalculators}
         />
+
+        {/* Ad slot 3: 336x280 large rectangle after the content */}
+        <AdSlot size="336x280" name="Ad slot 3" position="After content" className="my-6" />
       </main>
 
       <Footer lang={lang} />

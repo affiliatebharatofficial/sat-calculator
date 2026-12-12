@@ -6,6 +6,7 @@ import esDict from '@/dictionaries/es.json';
 import enDict from '@/dictionaries/en.json';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
+import AdSlot from '@/components/AdSlot';
 import HomeInteractive from '@/components/HomeInteractive';
 import { getSeoAlternates } from '@/lib/seo';
 
@@ -265,6 +266,9 @@ export default async function Home({ params }: PageProps) {
       {/* Main Page Content */}
       <main className="max-w-6xl mx-auto px-4 py-12 space-y-16">
 
+        {/* Ad slot 1: 728x90 leaderboard below the hero */}
+        <AdSlot size="728x90" name="Ad slot 1" position="Homepage header" />
+
         {/* 1. Value Proposition: Why This Platform Exists */}
         <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-10 shadow-sm space-y-6">
           <div className="max-w-3xl">
@@ -425,6 +429,9 @@ export default async function Home({ params }: PageProps) {
             </div>
           </div>
         </section>
+
+        {/* Ad slot 2: 300x250 medium rectangle mid-page */}
+        <AdSlot size="300x250" name="Ad slot 2" position="Homepage mid-page" />
 
         {/* 4. Directory by Category */}
         <section className="space-y-6">
@@ -619,6 +626,9 @@ export default async function Home({ params }: PageProps) {
             </div>
           </div>
         </section>
+
+        {/* Ad slot 3: 728x90 leaderboard above the footer */}
+        <AdSlot size="728x90" name="Ad slot 3" position="Homepage footer" />
 
       </main>
 
