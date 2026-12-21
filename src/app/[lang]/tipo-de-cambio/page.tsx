@@ -253,7 +253,7 @@ export default async function TipoCambioPage({ params }: PageProps) {
               🌐 Herramientas Fiscales y Financieras Relacionadas
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm font-semibold">
-              <Link href="/calculadoras/sat/iva" className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 transition bg-slate-50 dark:bg-slate-950 flex items-center gap-3">
+              <Link href="/calculadoras/sat/calculadora-iva" className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 transition bg-slate-50 dark:bg-slate-950 flex items-center gap-3">
                 <span className="text-2xl">🇲🇽</span>
                 <div>
                   <div className="text-slate-900 dark:text-white font-bold">Calculadora de IVA (SAT)</div>
@@ -261,7 +261,7 @@ export default async function TipoCambioPage({ params }: PageProps) {
                 </div>
               </Link>
 
-              <Link href="/calculadoras/nomina/salario-neto-mexico" className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 transition bg-slate-50 dark:bg-slate-950 flex items-center gap-3">
+              <Link href="/calculadoras/nomina/calculadora-salario-neto-bruto" className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 transition bg-slate-50 dark:bg-slate-950 flex items-center gap-3">
                 <span className="text-2xl">💼</span>
                 <div>
                   <div className="text-slate-900 dark:text-white font-bold">Salario Neto México</div>
@@ -269,7 +269,7 @@ export default async function TipoCambioPage({ params }: PageProps) {
                 </div>
               </Link>
 
-              <Link href="/calculadoras/sat/resico" className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 transition bg-slate-50 dark:bg-slate-950 flex items-center gap-3">
+              <Link href="/calculadoras/resico" className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 transition bg-slate-50 dark:bg-slate-950 flex items-center gap-3">
                 <span className="text-2xl">📑</span>
                 <div>
                   <div className="text-slate-900 dark:text-white font-bold">Calculadora RESICO</div>

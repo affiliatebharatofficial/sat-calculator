@@ -139,6 +139,29 @@ export function middleware(request: NextRequest) {
     '/calculadoras/creditos/calculadora-prestamo-personal': '/calculadoras/finanzas-personales/calculadora-prestamo-personal',
     '/calculadoras/prestamos/calculadora-prestamo-personal': '/calculadoras/finanzas-personales/calculadora-prestamo-personal',
     '/calculadoras/interes-compuesto/calculadora-interes-compuesto': '/calculadoras/finanzas-personales/calculadora-interes-compuesto',
+
+    // GSC Coverage 404 fixes (2026-12-21 drilldown): renamed slugs + /en/ variants
+    '/calculadoras/sat/calculadora-recargos-sat': '/calculadoras/sat/calculadora-recargos-actualizacion',
+    '/calculadoras/nomina/calculadora-horas-extra': '/calculadoras/nomina/calculadora-horas-extra-prima',
+    '/calculadoras/nomina/calculadora-vacaciones-prima-vacacional': '/calculadoras/nomina/calculadora-vacaciones-prima',
+    '/calculadoras/sat/calculadora-conversor-impuestos': '/calculadoras/sat/calculadora-conversion-impuestos',
+    '/calculadoras/sat/iva': '/calculadoras/sat/calculadora-iva',
+    '/calculadoras/sat/resico': '/calculadoras/resico',
+    '/calculadoras/nomina/salario-neto-mexico': '/calculadoras/nomina/calculadora-salario-neto-bruto',
+    '/prestamos': '/calculadoras/finanzas-personales/calculadora-prestamo-personal',
+    '/interes-compuesto': '/calculadoras/finanzas-personales/calculadora-interes-compuesto',
+    '/conversiones': '/tipo-de-cambio',
+    '/en/calculadoras/sat/calculadora-recargos-sat': '/en/calculadoras/sat/calculadora-recargos-actualizacion',
+    '/en/calculadoras/nomina/calculadora-horas-extra': '/en/calculadoras/nomina/calculadora-horas-extra-prima',
+    '/en/calculadoras/nomina/calculadora-vacaciones-prima-vacacional': '/en/calculadoras/nomina/calculadora-vacaciones-prima',
+    '/en/calculadoras/finanzas-personales/calculadora-afore': '/en/calculadoras/finanzas-personales/calculadora-afore-retiro',
+    '/en/calculadoras/sat/calculadora-conversor-impuestos': '/en/calculadoras/sat/calculadora-conversion-impuestos',
+    '/en/calculadoras/peru/dolares-a-soles': '/tipo-de-cambio',
+    '/en/calculadoras/tipo-de-cambio/calculadora-tipo-de-cambio': '/tipo-de-cambio',
+    '/en/calculadoras/tipo-de-cambio/calculadora-dolares-a-soles': '/tipo-de-cambio',
+    '/en/calculadoras/tipo-de-cambio/calculadora-soles-a-dolares': '/tipo-de-cambio',
+    '/en/calculadoras/tipo-de-cambio/dolar-hoy': '/tipo-de-cambio',
+    '/en/calculadoras/tipo-de-cambio/precio-del-dolar-en-peru': '/tipo-de-cambio',
   };
 
   const normalizedPath = pathname.replace(/\/$/, '') || '/';

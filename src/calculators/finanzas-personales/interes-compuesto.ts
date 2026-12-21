@@ -143,7 +143,7 @@ export const compoundInterestCalculator: CalculatorConfig = {
     ],
     relatedCalculators: [
       'finanzas-personales/calculadora-cetes-directo',
-      'finanzas-personales/calculadora-afore',
+      'finanzas-personales/calculadora-afore-retiro',
       'finanzas-personales/calculadora-regla-50-30-20'
     ]
   }

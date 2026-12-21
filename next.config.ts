@@ -498,6 +498,123 @@ const nextConfig: NextConfig = {
         destination: '/calculadoras/finanzas-personales/calculadora-interes-compuesto',
         permanent: true,
       },
+
+      // 8. GSC Coverage 404 fixes (2026-12-21 drilldown): renamed slugs + /en/ variants
+      {
+        source: '/calculadoras/sat/calculadora-recargos-sat',
+        destination: '/calculadoras/sat/calculadora-recargos-actualizacion',
+        permanent: true,
+      },
+      {
+        source: '/calculadoras/nomina/calculadora-horas-extra',
+        destination: '/calculadoras/nomina/calculadora-horas-extra-prima',
+        permanent: true,
+      },
+      {
+        source: '/calculadoras/nomina/calculadora-vacaciones-prima-vacacional',
+        destination: '/calculadoras/nomina/calculadora-vacaciones-prima',
+        permanent: true,
+      },
+      {
+        source: '/calculadoras/sat/calculadora-conversor-impuestos',
+        destination: '/calculadoras/sat/calculadora-conversion-impuestos',
+        permanent: true,
+      },
+      {
+        source: '/calculadoras/sat/iva',
+        destination: '/calculadoras/sat/calculadora-iva',
+        permanent: true,
+      },
+      {
+        source: '/calculadoras/sat/resico',
+        destination: '/calculadoras/resico',
+        permanent: true,
+      },
+      {
+        source: '/calculadoras/nomina/salario-neto-mexico',
+        destination: '/calculadoras/nomina/calculadora-salario-neto-bruto',
+        permanent: true,
+      },
+      {
+        source: '/prestamos',
+        destination: '/calculadoras/finanzas-personales/calculadora-prestamo-personal',
+        permanent: true,
+      },
+      {
+        source: '/interes-compuesto',
+        destination: '/calculadoras/finanzas-personales/calculadora-interes-compuesto',
+        permanent: true,
+      },
+      {
+        source: '/conversiones',
+        destination: '/tipo-de-cambio',
+        permanent: true,
+      },
+      {
+        source: '/en/calculadoras/sat/calculadora-recargos-sat',
+        destination: '/en/calculadoras/sat/calculadora-recargos-actualizacion',
+        permanent: true,
+      },
+      {
+        source: '/en/calculadoras/nomina/calculadora-horas-extra',
+        destination: '/en/calculadoras/nomina/calculadora-horas-extra-prima',
+        permanent: true,
+      },
+      {
+        source: '/en/calculadoras/nomina/calculadora-vacaciones-prima-vacacional',
+        destination: '/en/calculadoras/nomina/calculadora-vacaciones-prima',
+        permanent: true,
+      },
+      {
+        source: '/en/calculadoras/finanzas-personales/calculadora-afore',
+        destination: '/en/calculadoras/finanzas-personales/calculadora-afore-retiro',
+        permanent: true,
+      },
+      {
+        source: '/en/calculadoras/sat/calculadora-conversor-impuestos',
+        destination: '/en/calculadoras/sat/calculadora-conversion-impuestos',
+        permanent: true,
+      },
+      {
+        source: '/en/calculadoras/peru/dolares-a-soles',
+        destination: '/tipo-de-cambio',
+        permanent: true,
+      },
+      {
+        source: '/en/calculadoras/tipo-de-cambio/calculadora-tipo-de-cambio',
+        destination: '/tipo-de-cambio',
+        permanent: true,
+      },
+      {
+        source: '/en/calculadoras/tipo-de-cambio/calculadora-dolares-a-soles',
+        destination: '/tipo-de-cambio',
+        permanent: true,
+      },
+      {
+        source: '/en/calculadoras/tipo-de-cambio/calculadora-soles-a-dolares',
+        destination: '/tipo-de-cambio',
+        permanent: true,
+      },
+      {
+        source: '/en/calculadoras/tipo-de-cambio/dolar-hoy',
+        destination: '/tipo-de-cambio',
+        permanent: true,
+      },
+      {
+        source: '/en/calculadoras/tipo-de-cambio/precio-del-dolar-en-peru',
+        destination: '/tipo-de-cambio',
+        permanent: true,
+      },
+      {
+        source: '/en/index.html',
+        destination: '/en',
+        permanent: true,
+      },
+      {
+        source: '/en/llms.txt',
+        destination: '/llms.txt',
+        permanent: true,
+      },
     ];
   },
   async headers() {

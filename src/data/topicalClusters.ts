@@ -42,7 +42,7 @@ export const TOPICAL_CLUSTERS: TopicalCluster[] = [
         isPrimary: false,
       },
       {
-        slug: 'calculadora-recargos-sat',
+        slug: 'calculadora-recargos-actualizacion',
         categorySlug: 'sat',
         title: 'Calculadora de Recargos y Actualización SAT',
         titleEn: 'SAT Late Payment & Interest Calculator',
@@ -109,7 +109,7 @@ export const TOPICAL_CLUSTERS: TopicalCluster[] = [
         isPrimary: true,
       },
       {
-        slug: 'calculadora-conversor-impuestos',
+        slug: 'calculadora-conversion-impuestos',
         categorySlug: 'sat',
         title: 'Conversor Bruto a Neto con IVA e ISR',
         titleEn: 'Gross to Net Tax Converter with VAT and ISR',
@@ -255,7 +255,7 @@ export const TOPICAL_CLUSTERS: TopicalCluster[] = [
         isPrimary: true,
       },
       {
-        slug: 'calculadora-horas-extra',
+        slug: 'calculadora-horas-extra-prima',
         categorySlug: 'nomina',
         title: 'Calculadora de Horas Extra',
         titleEn: 'Overtime Hours Calculator',
@@ -339,7 +339,7 @@ export const TOPICAL_CLUSTERS: TopicalCluster[] = [
         isPrimary: true,
       },
       {
-        slug: 'calculadora-afore',
+        slug: 'calculadora-afore-retiro',
         categorySlug: 'finanzas-personales',
         title: 'Calculadora de AFORE y Retiro',
         titleEn: 'AFORE and Retirement Pension Calculator',
@@ -396,7 +396,7 @@ export const TOPICAL_CLUSTERS: TopicalCluster[] = [
     shortDescriptionEn: 'Federal Labor Law regulations on rest periods, paid vacations, bonuses, work shifts, and wage protection.',
     calculators: [
       {
-        slug: 'calculadora-vacaciones-prima-vacacional',
+        slug: 'calculadora-vacaciones-prima',
         categorySlug: 'nomina',
         title: 'Calculadora de Vacaciones y Prima Vacacional',
         titleEn: 'Vacation Days and Premium Calculator',
@@ -407,7 +407,7 @@ export const TOPICAL_CLUSTERS: TopicalCluster[] = [
         isPrimary: true,
       },
       {
-        slug: 'calculadora-horas-extra',
+        slug: 'calculadora-horas-extra-prima',
         categorySlug: 'nomina',
         title: 'Calculadora de Horas Extra',
         titleEn: 'Overtime Calculator',
@@ -580,7 +580,7 @@ export const TOPICAL_CLUSTERS: TopicalCluster[] = [
         isPrimary: false,
       },
       {
-        slug: 'calculadora-vacaciones-prima-vacacional',
+        slug: 'calculadora-vacaciones-prima',
         categorySlug: 'nomina',
         title: 'Calculadora de Vacaciones y Prima',
         titleEn: 'Vacation and Premium Calculator',
@@ -717,7 +717,7 @@ export const TOPICAL_CLUSTERS: TopicalCluster[] = [
         isPrimary: true,
       },
       {
-        slug: 'calculadora-recargos-sat',
+        slug: 'calculadora-recargos-actualizacion',
         categorySlug: 'sat',
         title: 'Calculadora de Recargos SAT',
         titleEn: 'SAT Late Surcharges Calculator',

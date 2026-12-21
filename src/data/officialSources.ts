@@ -142,7 +142,7 @@ export const OFFICIAL_SOURCES: OfficialSource[] = [
     supportedRule: "Requisito de 500 semanas cotizadas para Ley 1973 y escala progresiva de semanas cotizadas para Ley 1997 (850 semanas mínimas en 2026 hacia las 1,000 semanas en 2031).",
     lastVerified: "Febrero 2026",
     categorySlugs: ["nomina"],
-    calculatorSlugs: ["calculadora-semanas-cotizadas-imss", "calculadora-afore"]
+    calculatorSlugs: ["calculadora-semanas-cotizadas-imss", "calculadora-afore-retiro"]
   },
   {
     id: "profedet-asesoria",
@@ -194,7 +194,7 @@ export const OFFICIAL_SOURCES: OfficialSource[] = [
     supportedRule: "Integración del Salario Base de Cotización (SBC), aportaciones obreras por ramos (enfermedad, maternidad, invalidez, vida, cesantía y vejez) y topes de 25 UMAs.",
     lastVerified: "Febrero 2026",
     categorySlugs: ["nomina"],
-    calculatorSlugs: ["calculadora-salario-neto-bruto", "calculadora-semanas-cotizadas-imss", "calculadora-afore"]
+    calculatorSlugs: ["calculadora-salario-neto-bruto", "calculadora-semanas-cotizadas-imss", "calculadora-afore-retiro"]
   }
 ];
 
